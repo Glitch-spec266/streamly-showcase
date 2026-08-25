@@ -57,10 +57,11 @@ Each of those is a test suite, not an aspiration.
 
 Test mode is defined by what it must *not* do, and the tests are written accordingly.
 
-There are two ways to send a stream. On the **YouTube API destination**, we own the broadcast
-object, so test mode can mark it unlisted — a promise we can keep. On a **stream key**, there
-is no broadcast object; YouTube auto-creates the stream at the channel's default visibility and
-nothing in the product can change it.
+There are three destination modes. On the **YouTube API destination**, we own the broadcast
+object, so test mode can mark it unlisted — a promise we can keep. On a **YouTube stream key**,
+there is no broadcast object; YouTube auto-creates the stream at the channel's default
+visibility and nothing in the product can change it. The third mode accepts a full RTMP URL for
+another streaming service and has the same test-mode constraint as a stream key.
 
 Calling that "unlisted" would have been a false assurance at the exact moment someone is
 relying on it. So on a stream key, test mode redirects the entire service to a local file.
@@ -112,7 +113,7 @@ More in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Testing
 
-**360 checks across 10 suites**, no network or hardware required — verified passing on
+**377 checks across 11 suites**, no network or hardware required — verified passing on
 Node v26.7.0, 2026-08-25. The suites fake the camera, FFmpeg, YouTube and WhatsApp so the
 failure paths that matter are exercised without a camera in the room.
 
@@ -122,7 +123,9 @@ suite that verifies one organisation's credentials cannot read another's rows.
 ## Stack
 
 Node (ESM, no framework) on the temple side. FFmpeg for encoding, ONVIF for camera control.
-Cloudflare Workers, D1 and Pages for the control plane.
+Cloudflare Workers and Pages for the control plane. Neon serverless Postgres for storage —
+chosen over an edge KV/SQLite store specifically because the isolation model depends on
+Postgres row-level security. Clerk for auth.
 
 Zero runtime dependencies on the streaming path beyond FFmpeg itself — a dependency that fails
 at 7am on a Sunday is a service nobody watches.

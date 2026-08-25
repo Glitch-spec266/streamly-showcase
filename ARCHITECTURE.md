@@ -22,7 +22,8 @@ Node with ESM, no framework. The only hard runtime dependency on the streaming p
 
 ## Control plane (Cloudflare)
 
-Workers for the API, D1 for storage, Pages for the operator dashboard.
+Workers for the API, Neon serverless Postgres for storage, Pages for the operator dashboard,
+and Clerk for auth.
 
 - **Multi-tenant with row-level security on 16 tables.** Isolation is enforced at the data
   layer, not in handlers, and verified by a live suite: one org's credentials cannot read
@@ -32,7 +33,7 @@ Workers for the API, D1 for storage, Pages for the operator dashboard.
 - **Per-tenant OAuth** — an organisation that wants per-program titles and privacy connects its
   own channel using its own Google Cloud project. Nothing is shared between tenants.
 
-## Two destinations, two different promises
+## Three destinations, two different promises
 
 This distinction shapes more of the system than anything else:
 
@@ -40,9 +41,12 @@ This distinction shapes more of the system than anything else:
 privacy are possible. Test mode can genuinely mark a broadcast unlisted. Cost: OAuth, a Google
 Cloud project, and credentials that expire.
 
-**Stream key destination** — paste a key from YouTube Studio and you're done. No OAuth, no
+**YouTube stream-key destination** — paste a key from YouTube Studio and you're done. No OAuth, no
 Cloud project, nothing that expires after seven days. Cost: no broadcast object, so no
 per-program titles, no privacy control, and **test mode cannot mean "unlisted"**.
+
+**Custom RTMP destination** — paste a complete RTMP URL for another provider. Like a YouTube
+stream key, it has no broadcast object for Streamly to make private or unlisted.
 
 Rather than paper over the difference with a lowest-common-denominator abstraction, the
 capability difference is explicit and the safety behaviour changes with it. On a stream key,
@@ -70,12 +74,12 @@ Most of the test count is spent proving that, because it's the property that bre
 
 ## Testing strategy
 
-360 offline checks across 10 suites. The camera, FFmpeg, YouTube and WhatsApp are all faked, so
+377 offline checks across 11 suites. The camera, FFmpeg, YouTube and WhatsApp are all faked, so
 the interesting paths — dropout, expired token, dead session, partial simulcast failure — run
 in CI without hardware.
 
-Live suites cover tenant isolation, dashboard, pairing and the OAuth round trip against real
-deployed infrastructure.
+Live suites cover tenant isolation, agent polling, the dashboard and pairing against real
+deployed infrastructure. The OAuth/crypto boundary has its own offline cross-runtime fixture.
 
 Two testing lessons the project actually paid for:
 
