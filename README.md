@@ -9,6 +9,14 @@ building.
 
 **In production at ISKCON St. Louis, streaming weekly services since May 2026.**
 
+<p align="center">
+  <img src="screenshots/operator-ui.png" width="720" alt="Streamly operator UI">
+</p>
+
+*The operator UI, served from the laptop itself so it works with no internet at all. Test mode,
+audio source, the six camera presets it pans between, and audio sync — the whole surface a
+volunteer needs. Captured with the backend stopped, hence the "Not running" state.*
+
 > **About this repository.** Streamly is a commercial product and its source is private.
 > This repo is a case study: the problem, the architecture, and the engineering decisions.
 > It is not the application and does not build. Demo available on request.
