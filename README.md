@@ -17,9 +17,14 @@ building.
 audio source, the six camera presets it pans between, and audio sync — the whole surface a
 volunteer needs. Captured with the backend stopped, hence the "Not running" state.*
 
-> **About this repository.** Streamly is a commercial product and its source is private.
-> This repo is a case study: the problem, the architecture, and the engineering decisions.
-> It is not the application and does not build. Demo available on request.
+> **Portfolio showcase — selected materials only.** Streamly is privately owned, proprietary
+> software. Its complete source code and Git commit history are intentionally kept private
+> because Git commits contain the underlying source snapshots. This repository shows only a
+> curated case study, screenshot, architecture notes, and limited illustrative excerpts; it is
+> not the application and does not build. A controlled demo may be arranged on request.
+>
+> This repository is **not open source**. No permission is granted to copy, reuse, modify, or
+> distribute its contents. See [LICENSE](LICENSE).
 
 ---
 
